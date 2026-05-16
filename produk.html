@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk - Hussein Jaya Store</title>
+    <link href="bootstrap-5.3.8-dist/css/bootstrap.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #1e609e;
+            color: white;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #0e3969;
+        }
+
+        /* NAV LINK */
+        .nav-link {
+            color: black !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #ca591c !important;
+        }
+
+        .nav-link.active {
+            color: #e26421 !important;
+            font-weight: bold;
+        }
+
+        /* BUTTON */
+        .btn-brown {
+            background: #7a3e1d;
+            color: #fff;
+        }
+
+        .btn-brown:hover {
+            background: #633114;
+        }
+
+        /* CARD PRODUK */
+        .product-card {
+            background: white;
+            color: black;
+            border-radius: 12px;
+            padding: 10px;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: #0e3969;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        /* KATEGORI ACTIVE */
+        .active-cat {
+            background: #7a3e1d;
+            border-radius: 8px;
+            padding: 6px;
+        }
+
+        /* FILTER */
+        .filter-box {
+            background: #0e3969;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .kategori {
+            cursor: pointer;
+        }
+
+        .product-card {
+            background: white;
+            color: black;
+            border-radius: 12px;
+            padding: 10px;
+            transition: 0.3s;
+
+            height: 100%;
+            /* ⬅️ penting */
+            display: flex;
+            /* ⬅️ bikin isi fleksibel */
+            flex-direction: column;
+            /* ⬅️ susun ke bawah */
+            justify-content: space-between;
+            /* ⬅️ biar rapi */
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            /* ⬅️ samakan tinggi gambar */
+            object-fit: cover;
+            /* ⬅️ biar ga gepeng */
+        }
+
+        .product-card h6 {
+            min-height: 40px;
+            /* biar tinggi teks sama */
+        }
+
+        .col-md-3 {
+            display: flex;
+        }
+
+        .nav-link:hover {
+            color: #ca591c !important;
+
+            body {
+                animation: fadePage 0.8s ease;
+            }
+        }
+
+        body {
+            animation: fadePage 0.8s ease;
+        }
+
+        /* ANIMASI MASUK */
+        @keyframes fadePage {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ANIMASI CARD */
+        .product-card,
+        .about-card,
+        .testimoni-box,
+        .feature-box,
+        .faq-box,
+        .cat-card,
+        .feature-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.7s;
+        }
+
+        .product-card.show,
+        .about-card.show,
+        .testimoni-box.show,
+        .feature-box.show,
+        .faq-box.show,
+        .cat-card.show,
+        .feature-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg border-bottom">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <img src="Gemini_Generated_Image_c787jdc787jdc787.png" width="45" height="45" class="rounded-circle">
+                <span class="fw-bold">HUSSEIN JAYA STORE</span>
+            </a>
+
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active text-warning" href="produk.html">Produk</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tentang.html">Tentang Kami</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="testimoni.html">Testimoni</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="faq.html">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak.html">
+                            Kontak Kami
+                        </a>
+                    </li>
+                </ul>
+
+                <a href="https://shopee.co.id/medymedmed" target="_blank" class="btn btn-brown">
+                    Lihat Di Shopee
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="container py-5">
+        <div class="row">
+
+            <!-- SIDEBAR -->
+            <div class="col-lg-3">
+                <div class="sidebar">
+                    <h5>Kategori</h5>
+                    <p class="kategori active-cat" onclick="filterProduk('semua', this)">Semua Produk</p>
+                    <p class="kategori" onclick="filterProduk('pendek', this)">Celana Pendek</p>
+                    <p class="kategori" onclick="filterProduk('panjang', this)">Celana Panjang</p>
+                </div>
+
+                <div class="filter-box">
+                    <h6>Urutkan</h6>
+                    <select class="form-select" onchange="urutkanProduk(this.value)">
+                        <option value="terbaru">Terbaru</option>
+                        <option value="terlama">Terlama</option>
+                        <option value="terlaris">Terlaris</option>
+                    </select>
+                </div>
+
+                <div class="filter-box">
+                    <h6>Harga</h6>
+                    <select class="form-select" onchange="urutkanProduk(this.value)">
+                        <option value="termurah">Harga Terendah</option>
+                        <option value="termahal">Harga Tertinggi</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- PRODUK -->
+            <div class="col-lg-9">
+                <h4 class="mb-4">Semua Produk</h4>
+
+                <div class="row g-4" id="produk-list" <!-- ITEM -->
+                    <div class="col-md-3 produk" data-kategori="pendek" data-id="8" data-terjual="56" data-harga="9900">
+                        <div class="product-card">
+                            <img src="Screenshot 2026-05-05 185336.png" class="img-fluid rounded">
+                            <h6 class="mt-2">Boxer</h6>
+                            <small>Rp 9.900</small>
+                            <a href="https://shopee.co.id/boxer-i.1069543536.29751607301?extraParams=%7B%22display_model_id%22%3A222857338071%2C%22model_selection_logic%22%3A3%7D"
+                                target="_blank" class="btn btn-brown">
+                                Lihat Di Shopee
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 produk" data-kategori="panjang" data-id="2" data-terjual="10"
+                        data-harga="39900">
+                        <div class="product-card">
+                            <img src="Screenshot 2026-05-05 192338.png" class="img-fluid rounded">
+                            <h6 class="mt-2">Celana Cargo Wanita Panjang</h6>
+                            <small>Rp 39.900</small>
+                            <a href="https://shopee.co.id/cargo-wanita-i.1069543536.28055192341?extraParams=%7B%22display_model_id%22%3A222993669889%2C%22model_selection_logic%22%3A2%7D"
+                                target="_blank" class="btn btn-brown">
+                                Lihat Di Shopee
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 produk" data-kategori="pendek" data-id="7" data-terjual="17"
+                        data-harga="25000">
+                        <div class="product-card">
+                            <img src="Screenshot 2026-05-05 190142.png" class="img-fluid rounded">
+                            <h6 class="mt-2">HotPans Renda</h6>
+                            <small>Rp 25.000</small>
+                            <a href="https://shopee.co.id/hotpantsrenda-i.1069543536.27401787496?extraParams=%7B%22display_model_id%22%3A118374655936%2C%22model_selection_logic%22%3A3%7D"
+                                target="_blank" class="btn btn-brown">
+                                Lihat di Shopee</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 produk" data-kategori="pendek" data-id="6" data-terjual="15"
+                        data-harga="49900">
+                        <div class="product-card">
+                            <img src="Screenshot 2026-05-05 190518.png" class="img-fluid rounded">
+                            <h6 class="mt-2">HotPans Wanita Cargo</h6>
+                            <small>Rp 49.900</small>
+                            <a href="https://shopee.co.id/hotpants-wanita-cargo-i.1069543536.27454030510?extraParams=%7B%22display_model_id%22%3A222947682850%2C%22model_selection_logic%22%3A3%7D"
+                                target="_blank" class="btn btn-brown">
+                                Lihat di Shopee</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 produk" data-kategori="pendek" data-id="4" data-terjual="21"
+                        data-harga="25000">
+                        <div class="product-card">
+                            <img src="Screenshot 2026-05-05 190916.png" class="img-fluid rounded">
+                            <h6 class="mt-2">Celana Pendek Renda</h6>
+                            <small>Rp 25.000</small>
+                            <a href="https://shopee.co.id/celana-pendek-renda-i.1069543536.24533152303?extraParams=%7B%22display_model_id%22%3A178294226522%2C%22model_selection_logic%22%3A2%7D"
+                                target="_blank" class="btn btn-brown">
+                                Lihat di Shopee</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 produk" data-kategori="pendek" data-id="10" data-terjual="23"
+                        data-harga="25000">
+                        <div class="product-card">
+                            <img src="Screenshot 2026-05-05 191416.png" class="img-fluid rounded">
+                            <h6 class="mt-2">Celana Pendek Renda Tali</h6>
+                            <small>Rp 25.000</small>
+                            <a href="https://shopee.co.id/celana-pendek-rendatali-i.1069543536.29500671522?extraParams=%7B%22display_model_id%22%3A245875211135%2C%22model_selection_logic%22%3A3%7D"
+                                target="_blank" class="btn btn-brown">
+                                Lihat di Shopee</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 produk" data-kategori="panjang" data-id="9" data-terjual="6"
+                        data-harga="39900">
+                        <div class="product-card">
+                            <img src="Screenshot 2026-05-05 191830.png" class="img-fluid rounded">
+                            <h6 class="mt-2">Celana Kulot Panjang Wanita</h6>
+                            <small>Rp 39.900</small>
+                            <a href="https://shopee.co.id/celanakulot-panjang-wanita-i.1069543536.24681925899?extraParams=%7B%22display_model_id%22%3A195160805293%2C%22model_selection_logic%22%3A2%7D"
+                                target="_blank" class="btn btn-brown">
+                                Lihat di Shopee</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 produk" data-kategori="pendek" data-id="1" data-terjual="15"
+                        data-harga="37800">
+                        <div class="product-card">
+                            <img src="Screenshot 2026-05-05 192035.png" class="img-fluid rounded">
+                            <h6 class="mt-2">Boxer paket Hemat 4Pcs</h6>
+                            <small>Rp 37.800</small>
+                            <a href="https://shopee.co.id/boxerpakethemat4pcs-i.1069543536.28701191771?extraParams=%7B%22display_model_id%22%3A236381893866%2C%22model_selection_logic%22%3A3%7D"
+                                target="_blank" class="btn btn-brown">
+                                Lihat di Shopee</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 produk" data-kategori="pendek" data-id="3" data-terjual="12"
+                        data-harga="50000">
+                        <div class="product-card">
+                            <img src="Screenshot 2026-05-05 192153.png" class="img-fluid rounded">
+                            <h6 class="mt-2">Boxer Paket hemat 6Pcs</h6>
+                            <small>Rp 50.000</small>
+                            <a href="https://shopee.co.id/boxer-paket-50rb-dapat-6-i.1069543536.24828547306?extraParams=%7B%22display_model_id%22%3A158615041745%2C%22model_selection_logic%22%3A3%7D"
+                                target="_blank" class="btn btn-brown">
+                                Lihat di Shopee</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 produk" data-kategori="pendek" data-id="5" data-terjual="5" data-harga="28000">
+                        <div class="product-card">
+                            <img src="Screenshot 2026-05-05 192434.png" class="img-fluid rounded">
+                            <h6 class="mt-2">Boxer Paket Hemat 3Pcs</h6>
+                            <small>Rp 28.000</small>
+                            <a href="https://shopee.co.id/pakethemat3pcs-i.1069543536.24378701525?extraParams=%7B%22display_model_id%22%3A250773584189%2C%22model_selection_logic%22%3A3%7D"
+                                target="_blank" class="btn btn-brown">
+                                Lihat di Shopee</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        function filterProduk(kategori, el) {
+            let items = document.querySelectorAll(".produk");
+
+            items.forEach(item => {
+                if (kategori === "semua") {
+                    item.style.display = "block";
+                } else {
+                    if (item.dataset.kategori === kategori) {
+                        item.style.display = "block";
+                    } else {
+                        item.style.display = "none";
+                    }
+                }
+            });
+
+            document.querySelectorAll(".kategori").forEach(k => k.classList.remove("active-cat"));
+            el.classList.add("active-cat");
+        }
+
+        function urutkanProduk(tipe) {
+            let container = document.getElementById("produk-list");
+            let items = Array.from(container.querySelectorAll(".produk"));
+
+            items.sort((a, b) => {
+                let idA = parseInt(a.dataset.id);
+                let idB = parseInt(b.dataset.id);
+                let jualA = parseInt(a.dataset.terjual);
+                let jualB = parseInt(b.dataset.terjual);
+                let hargaA = parseInt(a.dataset.harga);
+                let hargaB = parseInt(b.dataset.harga);
+
+                if (tipe === "terbaru") {
+                    return idB - idA;
+                }
+                else if (tipe === "terlama") {
+                    return idA - idB;
+                }
+                else if (tipe === "terlaris") {
+                    return jualB - jualA;
+                }
+                else if (tipe === "termurah") {
+                    return hargaA - hargaB; // kecil ke besar
+                }
+                else if (tipe === "termahal") {
+                    return hargaB - hargaA; // besar ke kecil
+                }
+            });
+
+            items.forEach(item => container.appendChild(item));
+        }
+    </script>
+
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.js"></script>
+    <script>
+
+        window.addEventListener("load", () => {
+
+            const cards = document.querySelectorAll(
+                ".product-card, .about-card, .testimoni-box, .feature-box, .faq-box, .cat-card, .feature-card"
+            );
+
+            cards.forEach((card, index) => {
+
+                setTimeout(() => {
+                    card.classList.add("show");
+                }, index * 150);
+
+            });
+
+        });
+
+    </script>
+</body>
+
+</html>

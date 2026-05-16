@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Testimoni - Hussein Jaya Store</title>
+
+    <link href="bootstrap-5.3.8-dist/css/bootstrap.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #1e609e;
+            color: white;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #0e3969;
+        }
+
+        /* NAV LINK */
+        .nav-link {
+            color: black !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #ca591c !important;
+        }
+
+        .nav-link.active {
+            color: #e26421 !important;
+            font-weight: bold;
+        }
+
+        body {
+            animation: fadePage 0.8s ease;
+        }
+
+        /* ANIMASI MASUK */
+        @keyframes fadePage {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ANIMASI CARD */
+        .product-card,
+        .about-card,
+        .testimoni-box,
+        .feature-box,
+        .faq-box,
+        .cat-card,
+        .feature-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.7s;
+        }
+
+        .product-card.show,
+        .about-card.show,
+        .testimoni-box.show,
+        .feature-box.show,
+        .faq-box.show,
+        .cat-card.show,
+        .feature-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* BUTTON */
+        .btn-brown {
+            background: #7a3e1d;
+            color: white;
+        }
+
+        .btn-brown:hover {
+            background: #633114;
+            color: white;
+        }
+
+        /* HERO */
+        .hero-testi {
+            background: #0e3969;
+            padding: 80px 0;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        /* CARD */
+        .testimoni-box {
+            background: #0e3969;
+            border-radius: 20px;
+            padding: 25px;
+            height: 100%;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimoni-box:hover {
+            transform: translateY(-6px);
+        }
+
+        .testimoni-box small {
+            color: #d6d6d6;
+        }
+
+        .testimoni-box p {
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0e3969;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg border-bottom">
+
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <img src="Gemini_Generated_Image_c787jdc787jdc787.png" width="45" height="45" class="rounded-circle">
+
+                <span class="fw-bold">
+                    HUSSEIN JAYA STORE
+                </span>
+            </a>
+
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="nav">
+
+                <ul class="navbar-nav mx-auto gap-lg-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            Beranda
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="produk.html">
+                            Produk
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="tentang.html">
+                            Tentang Kami
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active text-warning" href="testimoni.html">
+                            Testimoni
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="faq.html">
+                            FAQ
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak.html">
+                            Kontak Kami
+                        </a>
+                    </li>
+
+                </ul>
+
+                <a href="https://shopee.co.id/medymedmed" target="_blank" class="btn btn-brown">
+
+                    Lihat Di Shopee
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-testi">
+
+        <div class="container text-center">
+
+            <p class="text-warning">
+                Ulasan Pelanggan
+            </p>
+
+            <h1 class="hero-title">
+                Kepuasan Pelanggan Adalah Prioritas Kami
+            </h1>
+
+            <p class="mt-3">
+                Ribuan pelanggan telah mempercayai Hussein Jaya Store
+                untuk kebutuhan fashion harian mereka.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="py-5">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- CARD -->
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="testimoni-box">
+
+                        <div class="d-flex align-items-center mb-3">
+
+                            <img src="https://i.pravatar.cc/60?img=12" width="60" height="60"
+                                class="rounded-circle me-3">
+
+                            <div>
+
+                                <h6 class="mb-0 fw-bold">
+                                    Siti Rahma
+                                </h6>
+
+                                <small>
+                                    Pelanggan Shopee
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-warning fs-5 mb-3">
+                            ★★★★★
+                        </div>
+
+                        <p>
+                            Bahannya adem dan nyaman dipakai.
+                            Pengiriman cepat dan packing sangat rapi.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="testimoni-box">
+
+                        <div class="d-flex align-items-center mb-3">
+
+                            <img src="https://i.pravatar.cc/60?img=32" width="60" height="60"
+                                class="rounded-circle me-3">
+
+                            <div>
+
+                                <h6 class="mb-0 fw-bold">
+                                    Rina Putri
+                                </h6>
+
+                                <small>
+                                    Pelanggan Shopee
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-warning fs-5 mb-3">
+                            ★★★★★
+                        </div>
+
+                        <p>
+                            Harga murah tapi kualitas bagus banget.
+                            Sudah langganan di sini sejak lama.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="testimoni-box">
+
+                        <div class="d-flex align-items-center mb-3">
+
+                            <img src="https://i.pravatar.cc/60?img=15" width="60" height="60"
+                                class="rounded-circle me-3">
+
+                            <div>
+
+                                <h6 class="mb-0 fw-bold">
+                                    Dewi Lestari
+                                </h6>
+
+                                <small>
+                                    Pelanggan Shopee
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-warning fs-5 mb-3">
+                            ★★★★★
+                        </div>
+
+                        <p>
+                            Model celananya modern dan nyaman dipakai.
+                            Recommended untuk dipakai sehari-hari.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="testimoni-box">
+
+                        <div class="d-flex align-items-center mb-3">
+
+                            <img src="https://i.pravatar.cc/60?img=25" width="60" height="60"
+                                class="rounded-circle me-3">
+
+                            <div>
+
+                                <h6 class="mb-0 fw-bold">
+                                    Ahmad Rizky
+                                </h6>
+
+                                <small>
+                                    Pelanggan Shopee
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-warning fs-5 mb-3">
+                            ★★★★★
+                        </div>
+
+                        <p>
+                            Boxer nyaman dipakai dan ukurannya pas.
+                            Pengiriman juga sangat cepat.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="testimoni-box">
+
+                        <div class="d-flex align-items-center mb-3">
+
+                            <img src="https://i.pravatar.cc/60?img=45" width="60" height="60"
+                                class="rounded-circle me-3">
+
+                            <div>
+
+                                <h6 class="mb-0 fw-bold">
+                                    Nabila Putri
+                                </h6>
+
+                                <small>
+                                    Pelanggan Shopee
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-warning fs-5 mb-3">
+                            ★★★★★
+                        </div>
+
+                        <p>
+                            Hotpants nya nyaman dan jahitannya rapi.
+                            Bakal order lagi next time.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="testimoni-box">
+
+                        <div class="d-flex align-items-center mb-3">
+
+                            <img src="https://i.pravatar.cc/60?img=18" width="60" height="60"
+                                class="rounded-circle me-3">
+
+                            <div>
+
+                                <h6 class="mb-0 fw-bold">
+                                    Bella Aulia
+                                </h6>
+
+                                <small>
+                                    Pelanggan Shopee
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-warning fs-5 mb-3">
+                            ★★★★★
+                        </div>
+
+                        <p>
+                            Kualitas sesuai foto dan adminnya ramah.
+                            Sangat puas belanja di sini.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer border-top">
+
+        <div class="container text-center">
+
+            <h5 class="fw-bold">
+                Hussein Jaya Store
+            </h5>
+
+            <p class="mb-0">
+                Fashion Rumahan Modern & Nyaman
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.js"></script>
+    <script>
+
+        window.addEventListener("load", () => {
+
+            const cards = document.querySelectorAll(
+                ".product-card, .about-card, .testimoni-box, .feature-box, .faq-box, .cat-card, .feature-card"
+            );
+
+            cards.forEach((card, index) => {
+
+                setTimeout(() => {
+                    card.classList.add("show");
+                }, index * 150);
+
+            });
+
+        });
+
+    </script>
+</body>
+
+</html>
